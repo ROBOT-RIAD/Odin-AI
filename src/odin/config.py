@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     MEMORY_TURNS: int = 6
 
     # RIUS observability
-    RIUS_API_KEY: str
+    RIUS_API_KEY: str | None = None
     RIUS_SERVICE_NAME: str = "odin-ai"
     RIUS_DISABLED: bool = False
     RIUS_CAPTURE_CONTENT: bool = False

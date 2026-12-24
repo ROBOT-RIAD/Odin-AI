@@ -1,7 +1,8 @@
 import logging
-import os
 from collections.abc import Callable
 from typing import ParamSpec, TypeVar, cast
+
+from odin.config import settings
 
 log = logging.getLogger(__name__)
 
@@ -17,17 +18,9 @@ def initialize() -> bool:
     if _initialized:
         return True
 
-    from dotenv import load_dotenv
-
-    load_dotenv()
-    api_key = os.getenv("RIUS_API_KEY", "").strip()
-    disabled = os.getenv("RIUS_DISABLED", "false").strip().lower() in {
-        "1",
-        "true",
-        "yes",
-        "on",
-    }
-    if disabled or not api_key:
+    config = settings()
+    api_key = config.RIUS_API_KEY
+    if config.RIUS_DISABLED or not api_key or not api_key.strip():
         log.info("Rius observability disabled (kill switch enabled or API key missing)")
         return False
 
@@ -35,9 +28,9 @@ def initialize() -> bool:
 
     rius.init(
         api_key=api_key,
-        service_name=os.getenv("RIUS_SERVICE_NAME", "odin-ai"),
+        service_name=config.RIUS_SERVICE_NAME,
         disabled=False,
-        capture_content=False,
+        capture_content=config.RIUS_CAPTURE_CONTENT,
     )
     _initialized = True
     log.info("Rius observability enabled")
