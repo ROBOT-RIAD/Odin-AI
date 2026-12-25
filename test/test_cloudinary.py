@@ -24,8 +24,8 @@ class CloudinaryTests(unittest.TestCase):
     ):
         settings_mock.return_value = self.settings
         upload_mock.return_value = {
-            "public_id": "docs/sample",
-            "secure_url": "https://res.cloudinary.com/test/sample.pdf",
+            "asset_id": "immutable-test-asset-id",
+            "public_id": "docs/sample.pdf",
             "resource_type": "raw",
         }
 
@@ -35,14 +35,14 @@ class CloudinaryTests(unittest.TestCase):
         self.assertEqual(
             asset,
             CloudinaryAsset(
-                public_id="docs/sample",
-                secure_url="https://res.cloudinary.com/test/sample.pdf",
+                asset_id="immutable-test-asset-id",
+                public_id="docs/sample.pdf",
                 resource_type="raw",
             ),
         )
         upload_mock.assert_called_once()
         self.assertEqual(upload_mock.call_args.kwargs, {
-            "resource_type": "auto",
+            "resource_type": "raw",
             "folder": "docs",
         })
         config_mock.assert_called_once_with(

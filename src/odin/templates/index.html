@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Odin AI | Knowledge assistant</title>
+  <link rel="stylesheet" href="/static/css/styles.css?v=workspace-refresh-1">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/frontend" aria-label="Odin AI home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-copy">odin<small>WORKSPACE AI</small></span>
+      </a>
+
+      <button type="button" class="new-chat" id="newChat">
+        <span aria-hidden="true">＋</span> New conversation
+      </button>
+
+      <nav class="workspace-nav" aria-label="Workspace navigation">
+        <p class="nav-label">WORKSPACE</p>
+        <button type="button" class="nav active" id="chatTab" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">◈</span> Knowledge chat
+        </button>
+        <button type="button" class="nav" id="docsTab">
+          <span class="nav-icon" aria-hidden="true">▤</span> Documents
+        </button>
+        <button type="button" class="nav" id="approvalTab">
+          <span class="nav-icon" aria-hidden="true">✓</span> Approvals
+        </button>
+        <button type="button" class="nav" id="adminTab">
+          <span class="nav-icon" aria-hidden="true">◫</span> Metrics
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="workspace-avatar" aria-hidden="true">O</span>
+        <span><strong>Demo workspace</strong><small>Single-workspace · No login</small></span>
+        <span class="online-dot" title="Demo mode"></span>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="page-heading">
+          <p class="eyebrow">ODIN AI <span aria-hidden="true">/</span> WORKSPACE</p>
+          <h1 id="heading">Knowledge chat</h1>
+        </div>
+        <div class="demo-badge"><span class="online-dot"></span> Demo mode</div>
+      </header>
+
+      <main class="content">
+        <section id="chatView" class="chat-view">
+          <div class="welcome" id="welcome">
+            <div class="welcome-orb" aria-hidden="true"><span>✦</span></div>
+            <p class="welcome-kicker">YOUR KNOWLEDGE, MADE USEFUL</p>
+            <h2>What would you like to know?</h2>
+            <p class="welcome-copy">Ask a question about your workspace documents. Odin will look for an answer and show you the sources.</p>
+
+            <div class="suggestions" aria-label="Suggested questions">
+              <button type="button" class="suggestion" data-q="What is our leave policy?">
+                <span class="suggestion-icon" aria-hidden="true">◷</span>
+                <span><strong>Leave policy</strong><small>Find time-off guidance</small></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="suggestion" data-q="Summarize the onboarding process">
+                <span class="suggestion-icon" aria-hidden="true">↗</span>
+                <span><strong>Onboarding</strong><small>Get the process overview</small></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="suggestion" data-q="What are the IT security rules?">
+                <span class="suggestion-icon" aria-hidden="true">⌑</span>
+                <span><strong>IT security</strong><small>Look up security rules</small></span>
+                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="Chat messages"></div>
+
+          <div class="chat-footer">
+            <form id="chatForm" class="composer">
+              <label class="sr-only" for="question">Message Odin</label>
+              <textarea id="question" rows="1" maxlength="2000" placeholder="Ask anything about your workspace..." required></textarea>
+              <div class="composer-actions">
+                <span class="char-count" id="charCount">0 / 2000</span>
+                <button type="submit" id="sendButton" aria-label="Send message">
+                  <span class="send-label">Send</span><span aria-hidden="true">↑</span>
+                </button>
+              </div>
+            </form>
+            <p class="hint">Press <kbd>Enter</kbd> to send <span>·</span> <kbd>Shift + Enter</kbd> for a new line</p>
+          </div>
+        </section>
+
+        <section id="docsView" class="page-panel hidden">
+          <div class="section-intro">
+            <span class="section-icon" aria-hidden="true">▤</span>
+            <div><p class="welcome-kicker">WORKSPACE LIBRARY</p><h2>Your documents</h2>
+              <p>Upload an approved PDF, DOCX, TXT, or Markdown file to make it searchable.</p></div>
+          </div>
+          <form id="uploadForm" class="upload-card">
+            <label class="upload-drop" for="file">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <strong>Choose a document to upload</strong>
+              <span>PDF, DOCX, TXT, or MD · Maximum 10 MB</span>
+              <input id="file" type="file" accept=".pdf,.docx,.txt,.md" required>
+            </label>
+            <button type="submit" class="primary-button">Upload document <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="list-heading"><h3>Library</h3><span>Recent documents</span></div>
+          <div id="docs" class="document-list" aria-live="polite"></div>
+        </section>
+
+        <section id="approvalView" class="page-panel hidden">
+          <div class="section-header">
+            <div class="section-intro">
+              <span class="section-icon" aria-hidden="true">✓</span>
+              <div><p class="welcome-kicker">REVIEW QUEUE</p><h2>Approvals</h2>
+                <p>Review requests before any action is considered. Approving records a decision only.</p></div>
+            </div>
+            <button type="button" id="refreshApprovals" class="secondary-button">Refresh list</button>
+          </div>
+          <div id="approvalSummary" class="approval-summary" role="status"></div>
+          <div id="approvalList" aria-live="polite"></div>
+        </section>
+
+        <section id="adminView" class="page-panel hidden">
+          <div class="section-intro">
+            <span class="section-icon" aria-hidden="true">◫</span>
+            <div><p class="welcome-kicker">WORKSPACE HEALTH</p><h2>Metrics</h2>
+              <p>A quick view of document processing and feedback.</p></div>
+          </div>
+          <div class="metrics-grid">
+            <article class="metric-card"><h3>Documents & feedback</h3><pre id="metrics">Loading metrics...</pre></article>
+            <article class="metric-card"><h3>Guardrail events</h3><pre id="guardrailMetrics">Loading guardrail metrics...</pre></article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/js/app.js?v=workspace-refresh-3"></script>
+</body>
+</html>

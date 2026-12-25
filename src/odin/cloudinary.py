@@ -12,8 +12,8 @@ ResourceType = Literal["image", "video", "raw"]
 
 @dataclass(frozen=True)
 class CloudinaryAsset:
+    asset_id: str
     public_id: str
-    secure_url: str
     resource_type: ResourceType
 
 
@@ -41,24 +41,24 @@ def upload_file(file_path: str | Path, folder: str | None = None) -> CloudinaryA
         )
 
     _configure_cloudinary()
-    options: dict[str, str] = {"resource_type": "auto"}
+    options: dict[str, str] = {"resource_type": "raw"}
     if folder is not None:
         options["folder"] = folder
     result = uploader.upload(str(path), **options)
 
+    asset_id = result.get("asset_id")
     public_id = result.get("public_id")
-    secure_url = result.get("secure_url")
     resource_type = result.get("resource_type")
     if (
-        not isinstance(public_id, str)
-        or not isinstance(secure_url, str)
+        not isinstance(asset_id, str)
+        or not isinstance(public_id, str)
         or resource_type not in ("image", "video", "raw")
     ):
         raise RuntimeError("Cloudinary upload response is missing asset metadata.")
 
     return CloudinaryAsset(
+        asset_id=asset_id,
         public_id=public_id,
-        secure_url=secure_url,
         resource_type=resource_type,
     )
 

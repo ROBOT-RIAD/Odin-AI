@@ -265,6 +265,20 @@ wheels = [
 ]
 
 [[package]]
+name = "cloudinary"
+version = "1.48.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "certifi" },
+    { name = "six" },
+    { name = "urllib3" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/b4/59/19e5b4d43e6004b99125099a2e87cff73f52073c48ffb6922eb8936eb8e1/cloudinary-1.48.0.tar.gz", hash = "sha256:9277a56585f5c86ac3f1d356137f597cd0d30ebcc8090275081781d00ea47ad9", size = 241269, upload-time = "2026-12-10T13:46:43.788Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c6/99/35fa597739d16e893512857a696dc34daf0628013cf31cc8470fc17dfc7a/cloudinary-1.48.0-py3-none-any.whl", hash = "sha256:83da14e26d8a2fcf395618c9a4c1c2e7a7808b3321e70d5f06284bc74e91283a", size = 199710, upload-time = "2026-12-10T13:46:42.745Z" },
+]
+
+[[package]]
 name = "colorama"
 version = "0.4.6"
 source = { registry = "https://pypi.org/simple" }
@@ -1037,6 +1051,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "boto3" },
+    { name = "cloudinary" },
     { name = "fastapi" },
     { name = "glassflow-rius" },
     { name = "httpx" },
@@ -1050,12 +1065,14 @@ dependencies = [
     { name = "pypdf" },
     { name = "python-docx" },
     { name = "python-dotenv" },
+    { name = "python-multipart" },
     { name = "uvicorn", extra = ["standard"] },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "boto3", specifier = "==1.37.38" },
+    { name = "cloudinary", specifier = "==1.48.0" },
     { name = "fastapi", specifier = "==0.115.12" },
     { name = "glassflow-rius", specifier = ">=1.0,<2.0" },
     { name = "httpx", specifier = "==0.28.1" },
@@ -1069,6 +1086,7 @@ requires-dist = [
     { name = "pypdf", specifier = "==5.4.0" },
     { name = "python-docx", specifier = "==1.1.2" },
     { name = "python-dotenv", specifier = "==1.0.1" },
+    { name = "python-multipart", specifier = ">=0.0.37" },
     { name = "uvicorn", extras = ["standard"], specifier = "==0.34.2" },
 ]
 
@@ -1564,6 +1582,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/bc/57/e84d88dfe0aec03b7a2d4327012c1627ab5f03652216c63d49846d7a6c58/python-dotenv-1.0.1.tar.gz", hash = "sha256:e324ee90a023d808f1959c46bcbc04446a10ced277783dc6ee09987c37ec10ca", size = 39115, upload-time = "2024-01-23T06:33:00.505Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/6a/3e/b68c118422ec867fa7ab88444e1274aa40681c606d59ac27de5a5588f082/python_dotenv-1.0.1-py3-none-any.whl", hash = "sha256:f7b63ef50f1b690dddf550d03497b66d609393b40b564ed0d674909a68ebf16a", size = 19863, upload-time = "2024-01-23T06:32:58.246Z" },
+]
+
+[[package]]
+name = "python-multipart"
+version = "0.0.37"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/fa/17/7e96d50b03f937bdd5702269da3c680d4fcd483f29d7caa6a38696332743/python_multipart-0.0.37.tar.gz", hash = "sha256:fb853e2f2e160cd6139a296c638bb656ab78c5fd37ae07b73e50801b7d936808", size = 57044, upload-time = "2026-12-18T14:58:26.201Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ba/0c/7cac656d268ae5b1c7626759d5481e1235656c6dfd21db32d0c8cdd9f066/python_multipart-0.0.37-py3-none-any.whl", hash = "sha256:d5b93904aa435d764f9fe8136daf870671aeaba51655be8c1112131bfe8369cd", size = 33830, upload-time = "2026-12-18T14:58:25Z" },
 ]
 
 [[package]]

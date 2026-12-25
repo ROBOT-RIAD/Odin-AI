@@ -2,12 +2,18 @@ from collections.abc import Mapping, Sequence
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_groq import ChatGroq
+from langchain_google_genai._common import GoogleGenerativeAIError
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from .observability import trace
 
 from odin.config import settings
 
 config = settings()
+
+
+class EmbeddingError(RuntimeError):
+    """Raised when the configured embedding provider request fails."""
+
 
 embeddings = GoogleGenerativeAIEmbeddings(
     model="gemini-embedding-2",
@@ -23,7 +29,10 @@ model = ChatGroq(
 
 @trace("odin.llm_model.embed")
 def embed(text: str) -> list[float]:
-    return embeddings.embed_query(text)
+    try:
+        return embeddings.embed_query(text)
+    except GoogleGenerativeAIError as exc:
+        raise EmbeddingError("Google embedding request failed.") from exc
 
 @trace("odin.llm_model.answer")
 def answer(
