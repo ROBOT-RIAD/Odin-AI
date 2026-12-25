@@ -69,3 +69,23 @@ Validate the complete system and prepare it for release.
 - Add deployment instructions for the VPS
 - Perform a complete end-to-end demonstration
 - Review logs and resolve final bugs before release
+
+## Run with Docker Compose
+
+Docker Compose starts Nginx, the FastAPI app, and PostgreSQL on a private bridge
+network. Nginx proxies browser traffic to the app; the app is not published
+directly on the host. PostgreSQL data is kept in the named `postgres_data`
+volume. The app reads its required API keys and service settings from the root
+`.env` file; keep that file out of source control.
+
+```powershell
+docker compose up --build
+```
+
+Open the UI at <http://127.0.0.1:8000/frontend> through Nginx. PostgreSQL is
+available to host tools at `127.0.0.1:5433`; containers connect to it as
+`postgres:5432`. The app runs `schema/init_db.py` before starting Uvicorn; it is
+safe to rerun and verifies the required tables. PostgreSQL also loads
+`schema/schema.sql` when creating a brand-new data volume.
+
+Stop the services with `docker compose down`. The database volume is preserved.
