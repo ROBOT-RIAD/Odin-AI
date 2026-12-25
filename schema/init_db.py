@@ -15,8 +15,6 @@ REQUIRED = ('documents', 'feedback', 'audit_events', 'approvals', 'chat_messages
 
 def main():
     s = settings()
-    # Construct the connection string using the configuration settings
-    url = f"postgresql://{s.DB_USER}:{s.DB_PASSWORD}@{s.DB_HOST}:{s.DB_PORT}/{s.DB_NAME}"
 
     if not SCHEMA.is_file():
         print(f'ERROR: Schema not found: {SCHEMA}')
@@ -24,7 +22,14 @@ def main():
 
     print(f'Connecting to database {s.DB_NAME!r} at {s.DB_HOST}...')
     try:
-        with psycopg.connect(url, connect_timeout=15) as conn:
+        with psycopg.connect(
+            host=s.DB_HOST,
+            port=s.DB_PORT,
+            dbname=s.DB_NAME,
+            user=s.DB_USER,
+            password=s.DB_PASSWORD,
+            connect_timeout=15,
+        ) as conn:
             # Execute as one transaction: either the schema succeeds or it rolls back.
             with conn.transaction():
                 conn.execute(SCHEMA.read_text(encoding='utf-8'))

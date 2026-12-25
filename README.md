@@ -83,7 +83,8 @@ docker compose up --build
 ```
 
 Open the UI at <http://127.0.0.1:8000/frontend> through Nginx. PostgreSQL is
-available to host tools at `127.0.0.1:5433`; containers connect to it as
+available to host tools at `127.0.0.1:5432` by default; set
+`POSTGRES_HOST_PORT` to override the host port. Containers connect to it as
 `postgres:5432`. The app runs `schema/init_db.py` before starting Uvicorn; it is
 safe to rerun and verifies the required tables. PostgreSQL also loads
 `schema/schema.sql` when creating a brand-new data volume.
