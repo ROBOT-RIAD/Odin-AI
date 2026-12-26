@@ -21,6 +21,7 @@ services:
       start_period: 5s
 
   app:
+    image: "docker.io/${DOCKERHUB_USERNAME:-local}/odin-ai:${IMAGE_TAG:-latest}"
     build:
       context: .
       dockerfile: Dockerfile

@@ -93,3 +93,23 @@ safe to rerun and verifies the required tables. PostgreSQL also loads
 `schema/schema.sql` when creating a brand-new data volume.
 
 Stop the services with `docker compose down`. The database volume is preserved.
+
+## GitHub Actions deployment
+
+`.github/workflows/cicd.yml` runs unit tests and builds the Docker image for
+pull requests and pushes to `main`. CI starts a disposable PostgreSQL 16
+service with test-only credentials and verifies schema initialization; it
+does not use the VPS database credentials. A successful push to `main` publishes
+`docker.io/<username>/odin-ai` with both `latest` and commit-SHA tags, then
+deploys that exact image to the VPS over SSH.
+
+Before deploying, clone this repository on the VPS, configure its `.env`, and
+ensure the deploy user can run Docker Compose and fetch the repository. Create
+the Docker Hub repository named `odin-ai`. Add
+`DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN` (write access), and
+`DOCKERHUB_PULL_TOKEN` (read-only access) as repository Actions secrets. Add
+`VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_HOST_FINGERPRINT`, and `VPS_APP_DIR`
+as secrets in the `production` environment. `VPS_PORT` is optional and defaults
+to `22`. The SSH public key must be authorized for `VPS_USER`; for a private
+repository, configure a read-only GitHub deploy key on the VPS. Never put `.env`
+or private keys in the repository.
