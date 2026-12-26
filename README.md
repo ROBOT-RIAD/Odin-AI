@@ -72,18 +72,21 @@ Validate the complete system and prepare it for release.
 
 ## Run with Docker Compose
 
-Docker Compose starts Nginx, the FastAPI app, and PostgreSQL on a private bridge
-network. Nginx proxies browser traffic to the app; the app is not published
-directly on the host. PostgreSQL data is kept in the named `postgres_data`
-volume. The app reads its required API keys and service settings from the root
-`.env` file; keep that file out of source control.
+Docker Compose starts the FastAPI app and PostgreSQL on a private bridge network.
+The app is published only on the host loopback interface so the VPS's host
+Nginx can proxy public traffic to it. PostgreSQL data is kept in the named
+`postgres_data` volume. The app reads its required API keys and service settings
+from the root `.env` file; keep that file out of source control.
 
 ```powershell
 docker compose up --build
 ```
 
-Open the UI at <http://127.0.0.1:8000/frontend> through Nginx. PostgreSQL is
-available to host tools at `127.0.0.1:5432` by default; set
+Open the UI locally at <http://127.0.0.1:8000/frontend>, or install
+`nginx/default.conf` as the VPS host Nginx site and set its `server_name` to
+your domain. This sample handles HTTP only; configure HTTPS separately, and
+disable the distro's default site if it conflicts on port 80.
+PostgreSQL is available to host tools at `127.0.0.1:5432` by default; set
 `POSTGRES_HOST_PORT` to override the host port. Containers connect to it as
 `postgres:5432`. The app runs `schema/init_db.py` before starting Uvicorn; it is
 safe to rerun and verifies the required tables. PostgreSQL also loads
