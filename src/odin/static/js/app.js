@@ -1,6 +1,24 @@
 const $ = (id) => document.getElementById(id);
 const conversationKey = 'odin_conversation_id';
-let conversationId = sessionStorage.getItem(conversationKey) || crypto.randomUUID();
+function createConversationId() {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+
+  const bytes = new Uint8Array(16);
+  if (typeof crypto.getRandomValues === 'function') {
+    crypto.getRandomValues(bytes);
+  } else {
+    bytes.forEach((_, index) => {
+      bytes[index] = Math.floor(Math.random() * 256);
+    });
+  }
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+let conversationId = sessionStorage.getItem(conversationKey) || createConversationId();
 let toastTimer;
 sessionStorage.setItem(conversationKey, conversationId);
 
@@ -182,7 +200,7 @@ async function sendMessage(question, showQuestion = true) {
 }
 
 $('newChat').addEventListener('click', () => {
-  conversationId = crypto.randomUUID();
+  conversationId = createConversationId();
   sessionStorage.setItem(conversationKey, conversationId);
   $('messages').replaceChildren();
   $('chatView').classList.remove('has-messages');
