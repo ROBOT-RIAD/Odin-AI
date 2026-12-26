@@ -105,9 +105,10 @@ deploys that exact image to the VPS over SSH.
 
 Before deploying, clone this repository on the VPS, configure its `.env`, and
 ensure the deploy user can run Docker Compose and fetch the repository. Create
-the Docker Hub repository named `odin-ai`. Add
-`DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN` (write access), and
-`DOCKERHUB_PULL_TOKEN` (read-only access) as repository Actions secrets. Add
+the Docker Hub repository named `odin-ai`. Add `DOCKERHUB_USERNAME` and
+`DOCKERHUB_TOKEN` as repository Actions secrets. `DOCKERHUB_TOKEN` must allow
+read and write access because the workflow uses it to publish the image and log
+in from the VPS to pull it. Add
 `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_HOST_FINGERPRINT`, and `VPS_APP_DIR`
 as secrets in the `production` environment. `VPS_PORT` is optional and defaults
 to `22`. The SSH public key must be authorized for `VPS_USER`; for a private

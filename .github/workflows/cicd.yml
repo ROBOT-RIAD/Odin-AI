@@ -115,7 +115,7 @@ jobs:
         env:
           REGISTRY: ${{ env.REGISTRY }}
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-          DOCKERHUB_PULL_TOKEN: ${{ secrets.DOCKERHUB_PULL_TOKEN }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
           IMAGE_TAG: ${{ github.sha }}
           VPS_APP_DIR: ${{ secrets.VPS_APP_DIR }}
         with:
@@ -124,7 +124,7 @@ jobs:
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT || '22' }}
           fingerprint: ${{ secrets.VPS_HOST_FINGERPRINT }}
-          envs: REGISTRY,DOCKERHUB_USERNAME,DOCKERHUB_PULL_TOKEN,IMAGE_TAG,VPS_APP_DIR
+          envs: REGISTRY,DOCKERHUB_USERNAME,DOCKERHUB_TOKEN,IMAGE_TAG,VPS_APP_DIR
           command_timeout: 10m
           script_stop: true
           script: |
@@ -138,7 +138,12 @@ jobs:
             git fetch origin main
             git switch --detach "$IMAGE_TAG"
 
-            printf '%s' "$DOCKERHUB_PULL_TOKEN" | docker login "$REGISTRY" \
+            if [ -z "$DOCKERHUB_USERNAME" ] || [ -z "$DOCKERHUB_TOKEN" ]; then
+              echo "DOCKERHUB_USERNAME and DOCKERHUB_TOKEN must be configured as GitHub Actions secrets."
+              exit 1
+            fi
+
+            printf '%s' "$DOCKERHUB_TOKEN" | docker login "$REGISTRY" \
               --username "$DOCKERHUB_USERNAME" \
               --password-stdin
 
